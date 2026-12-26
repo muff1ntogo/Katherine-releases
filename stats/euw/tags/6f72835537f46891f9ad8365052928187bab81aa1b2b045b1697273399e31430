@@ -1,0 +1,451 @@
+# Judgement traits per champion and role, 0-3 (docs/synergy-v2.md, Stage 1b). Missing tags are 0.
+# Only reviewed values are shipped and read; a value is absent until it is reviewed. Tags change in Katherine Admin.
+# reviewed covers the synergy tags; reviewed_kit the kit tags; reviewed_arch the archetype (true is written, false isn't).
+# Keys are Data Dragon champion keys.
+# Tags: engage, disengage, poke, dive, pick, splitpush, enchanter, hypercarry, setup, followup, needs_team
+# Identity tags, what 2 means (engine/traits.py TAG_DEFINITIONS; 1 is a part of it, 3 is all of it; the gates in engine/comp.py read 2+):
+#   engage = can force a teamfight: CC or utility that hits several enemies at once; disengage = can stop or undo an enemy engage;
+#   poke = repeatable damage from beyond the enemy's reach; dive = can reach and stay on the enemy back line;
+#   pick = can catch a single target: lockdown from range or out of sight; splitpush = wins most side-lane 1v1s and takes towers fast;
+#   enchanter = shields, heals or speed on allies as a main role; hypercarry = the team's main sustained damage, gains most from late items.
+# archetype / archetype2 / archetype3: the champion's archetype in that role (data/archetypes.py, docs/matchup-archetypes.md).
+# source: video = named in a matchup guide. A line with only an archetype or kit tags isn't a tag rating.
+# Kit tags, 0-3 (docs/matchup-archetypes.md, Stage 2): auto_reliant, auto_denial, max_hp_damage, hard_gap_close,
+# kite, escape, extend_fight, anti_dive, sustain, ability_range
+# projectile_block (destroys or blocks enemy missiles) and projectile_reliant (damage and CC carried by missiles), 0-3
+# (docs/kit-edges.md, K1): reviewed_proj covers these two only.
+# vocab: 2 = the v1.3 archetype vocabulary (docs/matchups-v1.3.md), 3 = the K1 projectile tags; an older file is migrated when the app starts.
+
+vocab: 3
+
+Aatrox:
+  top: {archetype: diver, source: video, hard_gap_close: 1, extend_fight: 1, sustain: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Ahri:
+  mid: {archetype: burst_mage, archetype2: assassin, hard_gap_close: 1, kite: 1, escape: 3, anti_dive: 1, ability_range: 1, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Akali:
+  top: {archetype: diver, archetype2: duelist, hard_gap_close: 3, escape: 2, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  mid: {archetype: assassin, hard_gap_close: 3, escape: 2, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Akshan:
+  top: {archetype: ranged_bully, auto_reliant: 2, hard_gap_close: 1, kite: 2, escape: 2, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  mid: {archetype: marksman, archetype2: skirmisher, auto_reliant: 2, hard_gap_close: 1, kite: 2, escape: 2, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Alistar:
+  support: {archetype: engage, hard_gap_close: 2, extend_fight: 2, anti_dive: 2, sustain: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Ambessa:
+  top: {archetype: diver, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+  jungle: {archetype: diver, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+Amumu:
+  jungle: {archetype: tank, auto_reliant: 2, max_hp_damage: 1, hard_gap_close: 2, extend_fight: 2, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  support: {archetype: engage, auto_reliant: 2, max_hp_damage: 1, hard_gap_close: 2, extend_fight: 2, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Anivia:
+  mid: {archetype: control_mage, projectile_reliant: 2, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+Annie:
+  mid: {archetype: burst_mage, archetype2: battle_mage, anti_dive: 3, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  support: {archetype: burst_mage, archetype2: catcher, anti_dive: 3, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Aphelios:
+  adc: {archetype: hypercarry, source: video, auto_reliant: 3, kite: 2, ability_range: 1, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Ashe:
+  adc: {engage: 1, poke: 1, pick: 2, setup: 2, followup: 1, archetype: poke, source: video, auto_reliant: 3, kite: 3, ability_range: 1, projectile_reliant: 3, reviewed: true, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  support: {engage: 1, poke: 1, pick: 2, setup: 2, followup: 1, archetype: catcher, archetype2: burst_mage, auto_reliant: 3, kite: 3, ability_range: 1, projectile_reliant: 3, reviewed: true, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+AurelionSol:
+  mid: {archetype: battle_mage, projectile_reliant: 1, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+Aurora:
+  top: {archetype: ranged_bully, kite: 2, escape: 2, anti_dive: 1, ability_range: 1, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  mid: {archetype: battle_mage, kite: 2, escape: 2, anti_dive: 1, ability_range: 1, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Azir:
+  mid: {engage: 2, disengage: 2, poke: 1, hypercarry: 2, followup: 2, needs_team: 3, archetype: battle_mage, archetype2: control_mage, projectile_reliant: 1, reviewed: true, reviewed_arch: true, reviewed_proj: true}
+Bard:
+  support: {archetype: roamer, archetype2: catcher, kite: 1, escape: 2, anti_dive: 1, ability_range: 1, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Belveth:
+  jungle: {archetype: duelist, archetype2: power_farmer, auto_reliant: 3, max_hp_damage: 1, hard_gap_close: 2, escape: 1, extend_fight: 2, sustain: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Blitzcrank:
+  support: {archetype: catcher, hard_gap_close: 1, extend_fight: 1, anti_dive: 1, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Brand:
+  jungle: {archetype: power_farmer, max_hp_damage: 1, ability_range: 1, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  mid: {archetype: burst_mage, archetype2: battle_mage, max_hp_damage: 1, ability_range: 1, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  support: {archetype: burst_mage, max_hp_damage: 1, ability_range: 1, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Braum:
+  support: {engage: 2, disengage: 3, setup: 2, archetype: warden, auto_denial: 3, extend_fight: 1, anti_dive: 2, projectile_block: 3, projectile_reliant: 1, reviewed: true, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Briar:
+  jungle: {archetype: duelist, auto_reliant: 2, hard_gap_close: 3, extend_fight: 2, sustain: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Caitlyn:
+  adc: {archetype: lane_bully, source: video, auto_reliant: 3, kite: 2, escape: 1, ability_range: 1, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Camille:
+  top: {archetype: diver, archetype2: duelist, auto_reliant: 1, max_hp_damage: 3, hard_gap_close: 3, escape: 2, extend_fight: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Cassiopeia:
+  top: {archetype: battle_mage, archetype2: ranged_scaler, extend_fight: 1, anti_dive: 1, ability_range: 1, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  mid: {archetype: battle_mage, source: video, extend_fight: 1, anti_dive: 1, ability_range: 1, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Chogath:
+  top: {archetype: warden, max_hp_damage: 2, extend_fight: 1, anti_dive: 1, sustain: 1, ability_range: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  jungle: {archetype: tank, archetype2: power_farmer, source: video, max_hp_damage: 2, extend_fight: 1, anti_dive: 1, sustain: 1, ability_range: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  mid: {archetype: battle_mage, max_hp_damage: 2, extend_fight: 1, anti_dive: 1, sustain: 1, ability_range: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Corki:
+  mid: {archetype: marksman, archetype2: poke_mage, auto_reliant: 2, kite: 2, escape: 2, ability_range: 2, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Darius:
+  top: {archetype: juggernaut, source: video, auto_reliant: 2, max_hp_damage: 1, extend_fight: 3, sustain: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Diana:
+  jungle: {archetype: diver, archetype2: farming_assassin, hard_gap_close: 2, extend_fight: 1, sustain: 1, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  mid: {archetype: assassin, hard_gap_close: 2, extend_fight: 1, sustain: 1, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Draven:
+  adc: {archetype: lane_bully, source: video, auto_reliant: 3, kite: 1, escape: 1, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+DrMundo:
+  top: {archetype: warden, archetype2: juggernaut, auto_reliant: 1, max_hp_damage: 2, extend_fight: 1, sustain: 3, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  jungle: {archetype: tank, archetype2: power_farmer, auto_reliant: 1, max_hp_damage: 2, extend_fight: 1, sustain: 3, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Ekko:
+  jungle: {archetype: farming_assassin, archetype2: duelist, hard_gap_close: 2, kite: 1, escape: 3, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  mid: {archetype: assassin, archetype2: skirmisher, hard_gap_close: 2, kite: 1, escape: 3, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Elise:
+  jungle: {archetype: tempo_ganker, max_hp_damage: 1, hard_gap_close: 2, escape: 2, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Evelynn:
+  jungle: {archetype: farming_assassin, max_hp_damage: 1, hard_gap_close: 2, escape: 1, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Ezreal:
+  adc: {archetype: poke, source: video, auto_reliant: 1, kite: 3, escape: 3, ability_range: 2, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Fiddlesticks:
+  jungle: {archetype: power_farmer, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+Fiora:
+  top: {archetype: duelist, source: video, auto_reliant: 2, auto_denial: 2, max_hp_damage: 3, hard_gap_close: 1, escape: 1, extend_fight: 1, sustain: 1, projectile_block: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Fizz:
+  mid: {archetype: assassin, hard_gap_close: 2, escape: 3, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Galio:
+  mid: {archetype: roamer, archetype2: battle_mage, hard_gap_close: 2, extend_fight: 1, anti_dive: 2, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  support: {archetype: warden, archetype2: engage, hard_gap_close: 2, extend_fight: 1, anti_dive: 2, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Gangplank:
+  top: {archetype: ranged_bully, kite: 1, escape: 2, ability_range: 2, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Garen:
+  top: {archetype: juggernaut, source: video, max_hp_damage: 1, hard_gap_close: 1, extend_fight: 1, sustain: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Gnar:
+  top: {archetype: ranged_bully, auto_reliant: 2, max_hp_damage: 2, kite: 3, escape: 2, ability_range: 1, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Gragas:
+  top: {archetype: vanguard, projectile_reliant: 1, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+  jungle: {archetype: tempo_ganker, projectile_reliant: 1, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+  support: {archetype: engage, archetype2: warden, projectile_reliant: 1, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+Graves:
+  jungle: {archetype: duelist, archetype2: power_farmer, auto_reliant: 2, kite: 1, escape: 2, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Gwen:
+  top: {archetype: duelist, auto_denial: 2, max_hp_damage: 3, hard_gap_close: 1, escape: 1, extend_fight: 2, sustain: 1, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Hecarim:
+  jungle: {archetype: diver, hard_gap_close: 3, escape: 1, extend_fight: 1, sustain: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Heimerdinger:
+  top: {archetype: ranged_bully, kite: 1, anti_dive: 1, ability_range: 2, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  mid: {archetype: control_mage, kite: 1, anti_dive: 1, ability_range: 2, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  support: {archetype: poke_mage, kite: 1, anti_dive: 1, ability_range: 2, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Hwei:
+  mid: {archetype: poke_mage, archetype2: control_mage, kite: 1, anti_dive: 1, ability_range: 3, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  support: {archetype: poke_mage, kite: 1, anti_dive: 1, ability_range: 3, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Illaoi:
+  top: {archetype: juggernaut, source: video, max_hp_damage: 1, extend_fight: 2, sustain: 2, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Irelia:
+  top: {archetype: duelist, source: video, auto_reliant: 3, max_hp_damage: 1, hard_gap_close: 3, escape: 1, extend_fight: 1, sustain: 2, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  mid: {archetype: skirmisher, source: video, auto_reliant: 3, max_hp_damage: 1, hard_gap_close: 3, escape: 1, extend_fight: 1, sustain: 2, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Ivern:
+  jungle: {archetype: power_farmer, projectile_reliant: 2, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+Janna:
+  support: {archetype: enchanter, archetype2: warden, auto_denial: 1, escape: 1, anti_dive: 3, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+JarvanIV:
+  jungle: {archetype: tempo_ganker, auto_reliant: 1, hard_gap_close: 3, extend_fight: 2, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Jax:
+  top: {archetype: duelist, source: video, auto_reliant: 3, auto_denial: 3, max_hp_damage: 1, hard_gap_close: 2, extend_fight: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  jungle: {archetype: duelist, auto_reliant: 3, auto_denial: 3, max_hp_damage: 1, hard_gap_close: 2, extend_fight: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Jayce:
+  top: {archetype: ranged_bully, hard_gap_close: 1, kite: 3, escape: 1, ability_range: 2, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  mid: {archetype: poke_mage, hard_gap_close: 1, kite: 3, escape: 1, ability_range: 2, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Jhin:
+  adc: {archetype: poke, source: video, auto_reliant: 2, kite: 2, ability_range: 2, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Jinx:
+  adc: {archetype: hypercarry, source: video, auto_reliant: 3, kite: 2, ability_range: 1, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Kaisa:
+  adc: {archetype: all_in, source: video, auto_reliant: 2, max_hp_damage: 1, hard_gap_close: 2, kite: 2, escape: 2, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Kalista:
+  adc: {archetype: lane_bully, source: video, auto_reliant: 3, max_hp_damage: 1, kite: 3, escape: 3, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Karma:
+  mid: {archetype: utility, archetype2: poke_mage, kite: 1, anti_dive: 1, ability_range: 2, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  support: {archetype: enchanter, archetype2: burst_mage, kite: 1, anti_dive: 1, ability_range: 2, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Karthus:
+  jungle: {archetype: power_farmer, projectile_reliant: 1, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+  mid: {archetype: battle_mage, archetype2: control_mage, projectile_reliant: 1, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+  adc: {archetype: mage_bot, source: video, projectile_reliant: 1, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+Kassadin:
+  mid: {dive: 2, hypercarry: 1, followup: 2, archetype: assassin, hard_gap_close: 3, escape: 2, projectile_reliant: 1, reviewed: true, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Katarina:
+  mid: {archetype: assassin, hard_gap_close: 3, escape: 2, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Kayle:
+  top: {archetype: ranged_scaler, auto_reliant: 3, kite: 2, ability_range: 1, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Kayn:
+  jungle: {archetype: duelist, archetype2: farming_assassin, max_hp_damage: 2, hard_gap_close: 2, escape: 2, extend_fight: 1, sustain: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Kennen:
+  top: {archetype: ranged_bully, kite: 2, escape: 3, anti_dive: 2, ability_range: 1, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  mid: {archetype: battle_mage, kite: 2, escape: 3, anti_dive: 2, ability_range: 1, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Khazix:
+  jungle: {archetype: farming_assassin, source: video, hard_gap_close: 2, escape: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Kindred:
+  jungle: {archetype: duelist, archetype2: power_farmer, auto_reliant: 3, max_hp_damage: 2, kite: 2, escape: 2, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Kled:
+  top: {archetype: diver, projectile_reliant: 1, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+KogMaw:
+  adc: {archetype: hypercarry, source: video, auto_reliant: 3, max_hp_damage: 2, kite: 1, ability_range: 2, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+KSante:
+  top: {archetype: warden, auto_denial: 1, max_hp_damage: 2, hard_gap_close: 1, extend_fight: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Leblanc:
+  mid: {archetype: assassin, hard_gap_close: 2, escape: 3, ability_range: 1, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+LeeSin:
+  jungle: {archetype: tempo_ganker, source: video, hard_gap_close: 3, escape: 2, extend_fight: 1, sustain: 1, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Leona:
+  support: {archetype: engage, auto_denial: 1, hard_gap_close: 2, extend_fight: 2, anti_dive: 1, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Lillia:
+  jungle: {archetype: power_farmer, archetype2: duelist, max_hp_damage: 2, kite: 2, escape: 2, ability_range: 1, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Lissandra:
+  mid: {archetype: control_mage, escape: 2, extend_fight: 1, anti_dive: 3, ability_range: 1, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Locke:
+  jungle: {archetype: farming_assassin, archetype2: duelist, auto_reliant: 2, max_hp_damage: 2, hard_gap_close: 3, kite: 1, escape: 2, extend_fight: 2, sustain: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  mid: {archetype: assassin, archetype2: skirmisher, auto_reliant: 2, max_hp_damage: 2, hard_gap_close: 3, kite: 1, escape: 2, extend_fight: 2, sustain: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Lucian:
+  mid: {archetype: skirmisher, archetype2: marksman, auto_reliant: 2, hard_gap_close: 1, kite: 2, escape: 2, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  adc: {archetype: lane_bully, source: video, auto_reliant: 2, hard_gap_close: 1, kite: 2, escape: 2, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Lulu:
+  support: {archetype: enchanter, kite: 1, anti_dive: 2, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Lux:
+  mid: {archetype: poke_mage, kite: 1, anti_dive: 1, ability_range: 3, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  support: {archetype: poke_mage, archetype2: catcher, kite: 1, anti_dive: 1, ability_range: 3, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Malphite:
+  top: {archetype: vanguard, auto_denial: 2, hard_gap_close: 3, extend_fight: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  mid: {archetype: battle_mage, auto_denial: 2, hard_gap_close: 3, extend_fight: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  support: {archetype: engage, auto_denial: 2, hard_gap_close: 3, extend_fight: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Malzahar:
+  mid: {archetype: control_mage, extend_fight: 2, anti_dive: 3, ability_range: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Maokai:
+  top: {archetype: warden, projectile_reliant: 1, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+  jungle: {archetype: tank, projectile_reliant: 1, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+  support: {archetype: engage, archetype2: warden, projectile_reliant: 1, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+MasterYi:
+  jungle: {archetype: power_farmer, source: video, auto_reliant: 3, auto_denial: 2, max_hp_damage: 2, hard_gap_close: 2, escape: 2, sustain: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Mel:
+  mid: {archetype: burst_mage, archetype2: poke_mage, auto_denial: 2, anti_dive: 2, ability_range: 2, projectile_block: 3, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  support: {archetype: burst_mage, auto_denial: 2, anti_dive: 2, ability_range: 2, projectile_block: 3, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Milio:
+  support: {archetype: enchanter, kite: 1, anti_dive: 1, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+MissFortune:
+  adc: {archetype: lane_bully, source: video, auto_reliant: 1, kite: 1, ability_range: 1, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+MonkeyKing:
+  top: {archetype: diver, archetype2: duelist, auto_reliant: 1, hard_gap_close: 2, escape: 1, extend_fight: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  jungle: {archetype: diver, archetype2: tempo_ganker, auto_reliant: 1, hard_gap_close: 2, escape: 1, extend_fight: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Mordekaiser:
+  top: {archetype: juggernaut, source: video, extend_fight: 3, sustain: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Morgana:
+  mid: {archetype: control_mage, auto_denial: 1, anti_dive: 3, ability_range: 2, projectile_block: 1, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  support: {archetype: catcher, archetype2: burst_mage, auto_denial: 1, anti_dive: 3, ability_range: 2, projectile_block: 1, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Naafiri:
+  mid: {archetype: assassin, projectile_reliant: 1, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+Nami:
+  support: {engage: 2, disengage: 2, enchanter: 2, setup: 2, archetype: enchanter, kite: 1, anti_dive: 1, ability_range: 1, projectile_reliant: 2, reviewed: true, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Nasus:
+  top: {archetype: juggernaut, source: video, auto_reliant: 1, auto_denial: 2, hard_gap_close: 2, extend_fight: 2, sustain: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Nautilus:
+  support: {archetype: engage, archetype2: catcher, hard_gap_close: 2, extend_fight: 2, anti_dive: 1, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Neeko:
+  mid: {archetype: battle_mage, kite: 1, escape: 1, ability_range: 1, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  support: {archetype: catcher, archetype2: engage, kite: 1, escape: 1, ability_range: 1, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Nidalee:
+  jungle: {archetype: tempo_ganker, projectile_reliant: 2, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+Nilah:
+  adc: {archetype: melee, archetype2: all_in, auto_reliant: 3, auto_denial: 2, hard_gap_close: 2, escape: 1, sustain: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Nocturne:
+  jungle: {engage: 1, dive: 3, pick: 2, setup: 2, archetype: farming_assassin, archetype2: duelist, auto_reliant: 2, hard_gap_close: 3, extend_fight: 1, sustain: 1, projectile_block: 1, projectile_reliant: 1, reviewed: true, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Nunu:
+  jungle: {archetype: tank, archetype2: tempo_ganker, source: video, max_hp_damage: 1, hard_gap_close: 2, extend_fight: 2, sustain: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Olaf:
+  top: {archetype: juggernaut, archetype2: diver, auto_reliant: 2, max_hp_damage: 1, hard_gap_close: 1, extend_fight: 2, sustain: 3, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  jungle: {archetype: diver, archetype2: tempo_ganker, auto_reliant: 2, max_hp_damage: 1, hard_gap_close: 1, extend_fight: 2, sustain: 3, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Orianna:
+  mid: {archetype: control_mage, source: video, kite: 1, anti_dive: 2, ability_range: 2, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Ornn:
+  top: {archetype: vanguard, max_hp_damage: 2, hard_gap_close: 2, extend_fight: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Pantheon:
+  top: {archetype: diver, source: video, auto_denial: 2, hard_gap_close: 3, ability_range: 1, projectile_block: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  jungle: {archetype: tempo_ganker, auto_denial: 2, hard_gap_close: 3, ability_range: 1, projectile_block: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  mid: {archetype: skirmisher, archetype2: assassin, auto_denial: 2, hard_gap_close: 3, ability_range: 1, projectile_block: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  support: {archetype: engage, auto_denial: 2, hard_gap_close: 3, ability_range: 1, projectile_block: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Poppy:
+  top: {archetype: warden, projectile_reliant: 1, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+  jungle: {archetype: tank, archetype2: tempo_ganker, projectile_reliant: 1, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+  support: {archetype: warden, archetype2: engage, projectile_reliant: 1, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+Pyke:
+  support: {archetype: roamer, archetype2: catcher, max_hp_damage: 1, hard_gap_close: 2, escape: 2, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Qiyana:
+  jungle: {archetype: farming_assassin, source: video, hard_gap_close: 3, escape: 2, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  mid: {archetype: assassin, hard_gap_close: 3, escape: 2, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Quinn:
+  top: {archetype: ranged_bully, projectile_reliant: 3, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+Rakan:
+  support: {archetype: roamer, archetype2: engage, archetype3: enchanter, hard_gap_close: 2, escape: 2, anti_dive: 2, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Rammus:
+  jungle: {archetype: tank, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+RekSai:
+  jungle: {archetype: tempo_ganker, projectile_reliant: 1, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+Rell:
+  support: {archetype: engage, hard_gap_close: 2, extend_fight: 1, anti_dive: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Renata:
+  support: {disengage: 3, enchanter: 2, archetype: enchanter, archetype2: warden, projectile_reliant: 2, reviewed: true, reviewed_arch: true, reviewed_proj: true}
+Renekton:
+  top: {archetype: diver, source: video, auto_reliant: 1, hard_gap_close: 3, extend_fight: 1, sustain: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Rengar:
+  top: {archetype: diver, archetype2: duelist, auto_reliant: 1, hard_gap_close: 3, escape: 1, sustain: 1, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  jungle: {archetype: farming_assassin, auto_reliant: 1, hard_gap_close: 3, escape: 1, sustain: 1, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Riven:
+  top: {archetype: duelist, archetype2: diver, projectile_reliant: 1, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+Rumble:
+  top: {archetype: battle_mage, archetype2: ranged_bully, projectile_reliant: 1, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+  jungle: {archetype: power_farmer, projectile_reliant: 1, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+  mid: {archetype: battle_mage, projectile_reliant: 1, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+Ryze:
+  mid: {archetype: battle_mage, source: video, projectile_reliant: 2, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+Samira:
+  adc: {archetype: all_in, archetype2: lane_bully, auto_reliant: 2, auto_denial: 2, hard_gap_close: 2, extend_fight: 1, sustain: 1, projectile_block: 3, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Sejuani:
+  jungle: {archetype: tank, source: video, projectile_reliant: 2, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+Senna:
+  adc: {archetype: poke, archetype2: hypercarry, auto_reliant: 2, kite: 2, escape: 1, sustain: 1, ability_range: 2, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  support: {archetype: poke_mage, auto_reliant: 2, kite: 2, escape: 1, sustain: 1, ability_range: 2, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Seraphine:
+  mid: {engage: 2, poke: 2, enchanter: 2, setup: 1, followup: 1, archetype: control_mage, kite: 1, anti_dive: 1, ability_range: 2, projectile_reliant: 3, reviewed: true, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  adc: {engage: 2, poke: 2, enchanter: 2, setup: 1, followup: 1, archetype: mage_bot, kite: 1, anti_dive: 1, ability_range: 2, projectile_reliant: 3, reviewed: true, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  support: {engage: 2, poke: 2, enchanter: 2, setup: 1, followup: 1, archetype: enchanter, archetype2: burst_mage, kite: 1, anti_dive: 1, ability_range: 2, projectile_reliant: 3, reviewed: true, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Sett:
+  top: {archetype: juggernaut, archetype2: diver, source: video, auto_reliant: 1, max_hp_damage: 2, hard_gap_close: 1, extend_fight: 2, sustain: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  support: {archetype: engage, auto_reliant: 1, max_hp_damage: 2, hard_gap_close: 1, extend_fight: 2, sustain: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Shaco:
+  jungle: {archetype: farming_assassin, hard_gap_close: 2, escape: 2, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  support: {archetype: catcher, hard_gap_close: 2, escape: 2, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Shen:
+  top: {archetype: warden, auto_denial: 3, hard_gap_close: 2, extend_fight: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Shyvana:
+  jungle: {archetype: power_farmer, auto_reliant: 2, max_hp_damage: 1, hard_gap_close: 1, extend_fight: 1, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Singed:
+  top: {archetype: warden, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+Sion:
+  top: {archetype: vanguard, max_hp_damage: 1, hard_gap_close: 1, extend_fight: 1, sustain: 1, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Sivir:
+  adc: {archetype: hypercarry, archetype2: poke, auto_reliant: 2, kite: 2, escape: 1, ability_range: 1, projectile_block: 1, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Skarner:
+  top: {archetype: vanguard, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+  jungle: {archetype: tank, source: video, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+Smolder:
+  mid: {archetype: marksman, auto_reliant: 1, max_hp_damage: 1, kite: 2, escape: 1, ability_range: 1, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  adc: {archetype: hypercarry, source: video, auto_reliant: 1, max_hp_damage: 1, kite: 2, escape: 1, ability_range: 1, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Sona:
+  support: {engage: 2, poke: 1, enchanter: 3, setup: 1, archetype: enchanter, kite: 1, ability_range: 1, projectile_reliant: 2, reviewed: true, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Soraka:
+  support: {archetype: enchanter, anti_dive: 1, sustain: 1, ability_range: 1, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Swain:
+  mid: {archetype: battle_mage, extend_fight: 2, anti_dive: 1, sustain: 2, ability_range: 1, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  adc: {archetype: mage_bot, extend_fight: 2, anti_dive: 1, sustain: 2, ability_range: 1, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  support: {archetype: burst_mage, extend_fight: 2, anti_dive: 1, sustain: 2, ability_range: 1, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Sylas:
+  jungle: {archetype: duelist, hard_gap_close: 2, escape: 1, sustain: 2, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  mid: {archetype: battle_mage, archetype2: skirmisher, hard_gap_close: 2, escape: 1, sustain: 2, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Syndra:
+  mid: {archetype: control_mage, source: video, escape: 2, anti_dive: 2, ability_range: 2, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  adc: {archetype: mage_bot, source: video, escape: 2, anti_dive: 2, ability_range: 2, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+TahmKench:
+  top: {archetype: warden, auto_denial: 1, max_hp_damage: 1, extend_fight: 2, sustain: 2, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  support: {archetype: warden, auto_denial: 1, max_hp_damage: 1, extend_fight: 2, sustain: 2, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Taliyah:
+  jungle: {archetype: tempo_ganker, projectile_reliant: 2, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+  mid: {archetype: control_mage, projectile_reliant: 2, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+Talon:
+  jungle: {archetype: farming_assassin, hard_gap_close: 2, escape: 2, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  mid: {archetype: assassin, hard_gap_close: 2, escape: 2, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Taric:
+  support: {engage: 2, disengage: 2, enchanter: 2, archetype: warden, reviewed: true, reviewed_arch: true, reviewed_proj: true}
+Teemo:
+  top: {archetype: ranged_bully, auto_reliant: 1, auto_denial: 3, kite: 3, escape: 1, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Thresh:
+  support: {archetype: catcher, archetype2: warden, hard_gap_close: 1, extend_fight: 1, anti_dive: 2, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Tristana:
+  mid: {archetype: skirmisher, archetype2: marksman, auto_reliant: 3, hard_gap_close: 2, kite: 1, escape: 3, ability_range: 1, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  adc: {archetype: all_in, source: video, auto_reliant: 3, hard_gap_close: 2, kite: 1, escape: 3, ability_range: 1, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Trundle:
+  top: {archetype: juggernaut, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+  jungle: {archetype: duelist, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+Tryndamere:
+  top: {archetype: duelist, source: video, auto_reliant: 3, hard_gap_close: 2, escape: 1, extend_fight: 1, sustain: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+TwistedFate:
+  mid: {archetype: roamer, archetype2: control_mage, projectile_reliant: 2, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+Twitch:
+  adc: {archetype: hypercarry, source: video, auto_reliant: 3, kite: 2, escape: 1, ability_range: 1, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Udyr:
+  top: {archetype: juggernaut, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+  jungle: {archetype: duelist, archetype2: power_farmer, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+Urgot:
+  top: {archetype: juggernaut, auto_reliant: 1, max_hp_damage: 2, kite: 1, extend_fight: 2, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Varus:
+  top: {archetype: ranged_bully, auto_reliant: 1, max_hp_damage: 1, kite: 1, anti_dive: 1, ability_range: 2, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  adc: {engage: 2, poke: 2, pick: 2, setup: 2, followup: 1, archetype: poke, source: video, auto_reliant: 1, max_hp_damage: 1, kite: 1, anti_dive: 1, ability_range: 2, projectile_reliant: 3, reviewed: true, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Vayne:
+  top: {archetype: ranged_scaler, auto_reliant: 3, max_hp_damage: 3, kite: 3, escape: 2, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  adc: {archetype: hypercarry, source: video, auto_reliant: 3, max_hp_damage: 3, kite: 3, escape: 2, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Veigar:
+  mid: {archetype: burst_mage, anti_dive: 2, ability_range: 1, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  support: {archetype: burst_mage, anti_dive: 2, ability_range: 1, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Velkoz:
+  mid: {archetype: poke_mage, max_hp_damage: 1, ability_range: 3, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  adc: {archetype: mage_bot, source: video, max_hp_damage: 1, ability_range: 3, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  support: {archetype: poke_mage, max_hp_damage: 1, ability_range: 3, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Vex:
+  mid: {archetype: burst_mage, kite: 1, escape: 1, anti_dive: 3, ability_range: 1, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Vi:
+  jungle: {archetype: tempo_ganker, archetype2: diver, auto_reliant: 1, max_hp_damage: 1, hard_gap_close: 3, extend_fight: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Viego:
+  jungle: {archetype: duelist, auto_reliant: 2, max_hp_damage: 1, hard_gap_close: 2, escape: 1, sustain: 1, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Viktor:
+  mid: {archetype: control_mage, archetype2: poke_mage, kite: 1, anti_dive: 1, ability_range: 2, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Vladimir:
+  top: {archetype: battle_mage, archetype2: ranged_scaler, escape: 2, extend_fight: 1, sustain: 3, ability_range: 1, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  mid: {archetype: battle_mage, source: video, escape: 2, extend_fight: 1, sustain: 3, ability_range: 1, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Volibear:
+  top: {archetype: juggernaut, archetype2: diver, auto_reliant: 1, max_hp_damage: 1, hard_gap_close: 2, extend_fight: 2, sustain: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  jungle: {archetype: diver, archetype2: tempo_ganker, auto_reliant: 1, max_hp_damage: 1, hard_gap_close: 2, extend_fight: 2, sustain: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Warwick:
+  top: {archetype: juggernaut, archetype2: diver, auto_reliant: 1, max_hp_damage: 1, hard_gap_close: 2, extend_fight: 2, sustain: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  jungle: {archetype: diver, auto_reliant: 1, max_hp_damage: 1, hard_gap_close: 2, extend_fight: 2, sustain: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Xayah:
+  adc: {archetype: all_in, source: video, auto_reliant: 2, kite: 2, escape: 2, ability_range: 1, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Xerath:
+  mid: {archetype: poke_mage, source: video, kite: 1, ability_range: 3, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  adc: {archetype: mage_bot, source: video, kite: 1, ability_range: 3, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  support: {archetype: poke_mage, kite: 1, ability_range: 3, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+XinZhao:
+  jungle: {archetype: tempo_ganker, archetype2: diver, auto_reliant: 2, auto_denial: 2, hard_gap_close: 2, extend_fight: 1, sustain: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Yasuo:
+  top: {archetype: duelist, auto_reliant: 3, auto_denial: 2, hard_gap_close: 2, escape: 2, extend_fight: 1, projectile_block: 3, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  mid: {archetype: skirmisher, source: video, auto_reliant: 3, auto_denial: 2, hard_gap_close: 2, escape: 2, extend_fight: 1, projectile_block: 3, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  adc: {archetype: melee, archetype2: all_in, auto_reliant: 3, auto_denial: 2, hard_gap_close: 2, escape: 2, extend_fight: 1, projectile_block: 3, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Yone:
+  top: {archetype: duelist, source: video, auto_reliant: 3, max_hp_damage: 1, hard_gap_close: 2, escape: 2, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  mid: {archetype: skirmisher, source: video, auto_reliant: 3, max_hp_damage: 1, hard_gap_close: 2, escape: 2, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Yorick:
+  top: {archetype: juggernaut, max_hp_damage: 1, extend_fight: 1, sustain: 1, projectile_reliant: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Yunara:
+  adc: {archetype: hypercarry, auto_reliant: 3, kite: 2, escape: 1, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Yuumi:
+  support: {archetype: enchanter, anti_dive: 1, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Zaahen:
+  top: {archetype: duelist, archetype2: juggernaut, auto_reliant: 2, max_hp_damage: 2, hard_gap_close: 2, escape: 1, extend_fight: 3, sustain: 3, ability_range: 1, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Zac:
+  top: {archetype: vanguard, max_hp_damage: 1, hard_gap_close: 3, extend_fight: 1, sustain: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  jungle: {archetype: tank, source: video, max_hp_damage: 1, hard_gap_close: 3, extend_fight: 1, sustain: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  support: {archetype: engage, max_hp_damage: 1, hard_gap_close: 3, extend_fight: 1, sustain: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Zed:
+  jungle: {archetype: farming_assassin, auto_reliant: 1, hard_gap_close: 3, escape: 2, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  mid: {archetype: assassin, auto_reliant: 1, hard_gap_close: 3, escape: 2, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Zeri:
+  adc: {archetype: hypercarry, archetype2: all_in, auto_reliant: 2, hard_gap_close: 1, kite: 3, escape: 2, projectile_reliant: 3, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Ziggs:
+  mid: {archetype: poke_mage, kite: 1, ability_range: 3, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  adc: {archetype: mage_bot, source: video, kite: 1, ability_range: 3, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+Zilean:
+  mid: {archetype: utility, archetype2: control_mage, projectile_reliant: 2, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+  support: {archetype: enchanter, projectile_reliant: 2, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+Zoe:
+  mid: {archetype: poke_mage, projectile_reliant: 3, reviewed: false, reviewed_arch: true, reviewed_proj: true}
+Zyra:
+  mid: {archetype: control_mage, kite: 1, anti_dive: 2, ability_range: 2, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
+  support: {archetype: burst_mage, kite: 1, anti_dive: 2, ability_range: 2, projectile_reliant: 2, reviewed: false, reviewed_kit: true, reviewed_arch: true, reviewed_proj: true}
